@@ -237,6 +237,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -256,7 +257,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "coil_discharge.kicad_pro",
+    "filename": "simple_modeling.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -284,8 +285,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -417,14 +418,6 @@
     "meta": {
       "version": 1
     },
-    "ngspice": {
-      "fix_include_paths": true,
-      "meta": {
-        "version": 0
-      },
-      "model_mode": 4,
-      "workbook_filename": "coil_discharge.wbk"
-    },
     "page_layout_descr_file": "",
     "plot_directory": "",
     "reuse_designators": true,
@@ -432,17 +425,17 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "coil_discharge.kicad_sch",
+        "filename": "simple_modeling.kicad_sch",
         "name": "Root",
-        "uuid": "fb532b12-ffe8-4c00-85f4-a5b49edc11f7"
+        "uuid": "1c5d8f2a-d00b-4986-94f0-c794310dd7c3"
       }
     ],
-    "used_designators": "#PWR1-2,R1-2,D1,C1,L1",
+    "used_designators": "#PWR1-2,C1,D1,L1,R1",
     "variants": []
   },
   "sheets": [
     [
-      "fb532b12-ffe8-4c00-85f4-a5b49edc11f7",
+      "1c5d8f2a-d00b-4986-94f0-c794310dd7c3",
       "Root"
     ]
   ],

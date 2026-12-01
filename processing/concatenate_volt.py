@@ -3,8 +3,8 @@ import glob
 import os
 import re
 
-OUTPUT_FILE = "1018_aligned_voltage.csv"
-FILE_PATTERN = "1018_aligned_*V.csv"
+OUTPUT_FILE = "./data/processed/1018_aligned_voltage.csv"
+FILE_PATTERN = "./data/raw/1018_aligned_*V.csv"
 
 # Regex to extract the voltage number (e.g., 12.34 from 1018_aligned_12.34V.csv)
 voltage_regex = re.compile(r"1018_aligned_(\d+(?:\.\d+)?)V\.csv$", re.IGNORECASE)

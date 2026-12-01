@@ -1,11 +1,11 @@
 import csv
 import os
 
-OUTPUT_FILE = "material.csv"
+OUTPUT_FILE = "./data/processed/material.csv"
 INPUT_FILES = [
-    ("1018", "1018_aligned_28.75V.csv"),
-    ("laminate", "laminate_aligned_28.75V.csv"),
-    ("stainless", "stainless_aligned_28.75V.csv"),
+    ("1018", "./data/raw/1018_aligned_28.75V.csv"),
+    ("laminate", "./data/raw/laminate_aligned_28.75V.csv"),
+    ("stainless", "./data/raw/stainless_aligned_28.75V.csv"),
 ]
 
 combined_rows = []

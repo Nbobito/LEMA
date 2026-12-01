@@ -1,15 +1,11 @@
 import os
 import pandas as pd
 
-OUTPUT_FILE = "complete_data.csv"
+OUTPUT_FILE = "./data/processed/complete_data.csv"
 
-VOLT_FILE = "1018_aligned_voltage.csv"
-POS_FILE = (
-    "1018_position.csv"
-    if os.path.exists("1018_position.csv")
-    else "1018_posisition.csv"
-)
-MAT_FILE = "material.csv"
+VOLT_FILE = "./data/processed/1018_aligned_voltage.csv"
+POS_FILE = "./data/processed/1018_position.csv"
+MAT_FILE = "./data/processed/material.csv"
 
 dfs = []
 

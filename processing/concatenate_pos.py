@@ -3,8 +3,8 @@ import glob
 import os
 import re
 
-OUTPUT_FILE = "1018_position.csv"
-FILE_PATTERN = "1018_*mm_28.75V.csv"
+OUTPUT_FILE = "./data/processed/1018_position.csv"
+FILE_PATTERN = "./data/raw/1018_*mm_28.75V.csv"
 
 # Regex to capture optional 'n' (for negative) and the numeric mm value (supports ints or decimals)
 pos_regex = re.compile(

@@ -18,7 +18,7 @@ parser.add_argument(
     help="Output CSV filename (default: skew_log.csv)",
 )
 args = parser.parse_args()
-OUTPUT_FILE = args.filename
+OUTPUT_FILE = "./data/raw/" + args.filename
 
 CSV_HEADER = [
     "Capture_Num",

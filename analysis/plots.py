@@ -46,7 +46,7 @@ def filter_outliers(df, group_col, val_col, iqr_mult=3.0):
 
 
 # Load Voltage Sweep Data
-df_v = pd.read_csv("1018_aligned_voltage.csv")
+df_v = pd.read_csv("./data/processed/1018_aligned_voltage.csv")
 df_v.columns = df_v.columns.str.strip()
 for c in ["Voltage_V", "Skew_ms", "C1_Rise_ms", "C2_Rise_ms"]:
   df_v[c] = pd.to_numeric(df_v[c], errors="coerce")

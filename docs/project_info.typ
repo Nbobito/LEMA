@@ -24,3 +24,7 @@
   ),
   caption: [Summary of peak performance and material comparisons across single-stage coilgun trials (mean $plus.minus$ 1 SEM, $C = 2200\,mu"F"$).]
 )
+
+
+- 1.47 ohm coil resistance
+- 40.1 uH coil inductance
