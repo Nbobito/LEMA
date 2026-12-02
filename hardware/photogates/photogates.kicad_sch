@@ -2176,7 +2176,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "032c9d63-fcc5-421e-8cbe-40e402d778bd")
-		(property "Reference" "#PWR02"
+		(property "Reference" "#PWR03"
 			(at 52.07 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -2236,7 +2236,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR02")
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -2336,7 +2336,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0a05f577-30e5-4a92-b52e-9f9360ec5e38")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR09"
 			(at 107.95 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -2396,7 +2396,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR07")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -2496,7 +2496,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "198eba41-c67a-4db9-998a-86d3b5e2f1a4")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR016"
 			(at 257.81 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -2556,7 +2556,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR014")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -2574,7 +2574,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "22ccd6bf-cf3f-4119-9eb6-d5c0b5e0a7e3")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR05"
 			(at 66.04 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -2634,7 +2634,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR03")
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
@@ -2652,7 +2652,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "23e7eb16-ab2b-43f9-830f-ba507b166a61")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR015"
 			(at 193.04 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -2712,7 +2712,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR013")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -2730,7 +2730,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "25067807-db7e-4c19-9d7d-32fdd980483a")
-		(property "Reference" "R5"
+		(property "Reference" "R7"
 			(at 110.49 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2794,7 +2794,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R5")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -2812,7 +2812,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "369e4c6b-5e4e-46fd-ab12-fa0793ff51dc")
-		(property "Reference" "R12"
+		(property "Reference" "R3"
 			(at 35.56 106.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2876,7 +2876,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R12")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -2894,7 +2894,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3ed06fb5-a108-4536-9951-02c3a646177f")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR02"
 			(at 33.02 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2954,7 +2954,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR016")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -2972,7 +2972,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "40483d69-a164-4e90-b1c6-c8ba253adeff")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR013"
 			(at 161.29 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3032,7 +3032,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR011")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -3050,7 +3050,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "404c032d-a54c-4ca2-a8ea-262db45cca2a")
-		(property "Reference" "R10"
+		(property "Reference" "R1"
 			(at 26.67 86.36 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3112,7 +3112,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R10")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -3130,7 +3130,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "46c1c435-77e4-4c09-81f5-feb06072694e")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR011"
 			(at 129.54 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3190,7 +3190,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR09")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -3326,7 +3326,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4b85389a-de71-4725-a8cf-9678e3b324c0")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR012"
 			(at 142.24 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -3386,7 +3386,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR010")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -3404,7 +3404,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7300d962-f309-4ba1-a95a-e7685d9153cc")
-		(property "Reference" "#PWR01"
+		(property "Reference" "#PWR04"
 			(at 52.07 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3464,7 +3464,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR01")
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -3564,7 +3564,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7a5bb5a0-13f6-4b9c-b772-d2cec58d9639")
-		(property "Reference" "C2"
+		(property "Reference" "C1"
 			(at 146.05 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3628,7 +3628,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "C2")
+					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -3646,7 +3646,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7f9a2ccf-c406-4dfe-ba47-90307f95f9ce")
-		(property "Reference" "R7"
+		(property "Reference" "R9"
 			(at 144.78 106.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3710,7 +3710,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R7")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -3728,7 +3728,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8343a0f8-2e80-47a1-af21-afcdec935c85")
-		(property "Reference" "R8"
+		(property "Reference" "R10"
 			(at 167.64 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3790,7 +3790,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R8")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -3808,7 +3808,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8a0e4fab-d6d6-4176-a910-951f5d191f8f")
-		(property "Reference" "R11"
+		(property "Reference" "R2"
 			(at 35.56 97.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3872,7 +3872,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R11")
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -3890,7 +3890,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "98722a69-b95f-4ecc-b2d1-e8df6a7d7e70")
-		(property "Reference" "R2"
+		(property "Reference" "R4"
 			(at 54.61 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3954,7 +3954,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R2")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -3972,7 +3972,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "abd44f3e-3240-491f-b912-7507acb5be6c")
-		(property "Reference" "C3"
+		(property "Reference" "C2"
 			(at 177.8 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4036,7 +4036,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "C3")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -4054,7 +4054,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ac70e432-1bd1-442b-b0d8-7e98b7d5afca")
-		(property "Reference" "R3"
+		(property "Reference" "R5"
 			(at 68.58 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4118,7 +4118,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R3")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -4136,7 +4136,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b59e97b0-b662-4af4-af89-b78cbdf60351")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR010"
 			(at 107.95 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4196,7 +4196,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR08")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -4214,7 +4214,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b61f74fb-40cc-420a-a899-efc6e01e4c33")
-		(property "Reference" "R6"
+		(property "Reference" "R8"
 			(at 135.89 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4276,7 +4276,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R6")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -4294,7 +4294,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b7da69ae-0591-47b1-b418-733343eaea64")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR06"
 			(at 66.04 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4354,7 +4354,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR04")
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -4372,7 +4372,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bb4de911-4df5-4f18-9161-fac10648a6d1")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR08"
 			(at 86.36 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4432,7 +4432,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR05")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -4532,7 +4532,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d2061a35-4451-4be2-936a-010bedc67fe5")
-		(property "Reference" "R9"
+		(property "Reference" "R11"
 			(at 176.53 106.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4596,7 +4596,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R9")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -4614,7 +4614,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d253cb99-2d22-4ffe-93b1-31f57df180d2")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR01"
 			(at 20.32 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -4674,7 +4674,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR015")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -4692,7 +4692,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d97ec9d3-d45d-4ece-8c3a-a31c048423d1")
-		(property "Reference" "R4"
+		(property "Reference" "R6"
 			(at 88.9 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4756,7 +4756,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "R4")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -4774,7 +4774,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e6e8d0bd-47bc-4ca6-826d-89ead9b8ad07")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR014"
 			(at 173.99 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -4834,7 +4834,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR012")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -4852,7 +4852,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e7f9e267-4344-4dc2-bb3c-39d28e81b0d1")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR07"
 			(at 86.36 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -4912,7 +4912,7 @@
 		(instances
 			(project "photogates"
 				(path "/2718c3e1-39ff-4110-85a6-ec4313efe63d"
-					(reference "#PWR06")
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
