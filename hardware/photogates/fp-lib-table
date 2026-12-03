@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "LEMA") (type "KiCad") (uri "/home/nathang/Documents/Projects/2026/LEMA/kicad_library/footprints") (options "") (descr ""))
+)
