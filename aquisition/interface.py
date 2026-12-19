@@ -4,9 +4,11 @@ import select
 import sys
 import time
 from datetime import datetime
+from pathlib import Path
 import pyvisa
 
-SCOPE_IP = "10.42.0.64"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
 
 parser = argparse.ArgumentParser(
     description="Log oscilloscope skew and rise times in ms on trigger."
@@ -17,8 +19,15 @@ parser.add_argument(
     default="skew_log.csv",
     help="Output CSV filename (default: skew_log.csv)",
 )
+parser.add_argument(
+    "--scope-ip",
+    default="10.42.0.64",
+    help="Oscilloscope IPv4 address (default: 10.42.0.64)",
+)
 args = parser.parse_args()
-OUTPUT_FILE = "./data/raw/" + args.filename
+output_arg = Path(args.filename).expanduser()
+OUTPUT_FILE = output_arg if output_arg.is_absolute() else RAW_DIR / output_arg
+OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
 CSV_HEADER = [
     "Capture_Num",
@@ -65,7 +74,7 @@ def check_for_enter_undo(rows):
 
 
 rm = pyvisa.ResourceManager("@py")
-scope = rm.open_resource(f"TCPIP0::{SCOPE_IP}::inst0::INSTR")
+scope = rm.open_resource(f"TCPIP0::{args.scope_ip}::inst0::INSTR")
 scope.timeout = 5000
 
 # Set horizontal timebase to 20 ms/div (0.02 s)

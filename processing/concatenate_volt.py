@@ -1,21 +1,24 @@
 import csv
 import glob
-import os
+from pathlib import Path
 import re
 
-OUTPUT_FILE = "./data/processed/1018_aligned_voltage.csv"
-FILE_PATTERN = "./data/raw/1018_aligned_*V.csv"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+OUTPUT_FILE = PROCESSED_DIR / "1018_aligned_voltage.csv"
+FILE_PATTERN = str(RAW_DIR / "1018_aligned_*V.csv")
 
 # Regex to extract the voltage number (e.g., 12.34 from 1018_aligned_12.34V.csv)
 voltage_regex = re.compile(r"1018_aligned_(\d+(?:\.\d+)?)V\.csv$", re.IGNORECASE)
 
 matched_files = []
 for filepath in glob.glob(FILE_PATTERN):
-  filename = os.path.basename(filepath)
+  filename = Path(filepath).name
   match = voltage_regex.match(filename)
   if match:
     voltage = float(match.group(1))
-    matched_files.append((voltage, filepath))
+    matched_files.append((voltage, Path(filepath)))
 
 if not matched_files:
   print(f"No files matching '{FILE_PATTERN}' found in the current directory.")
@@ -29,7 +32,7 @@ output_header = None
 global_capture_num = 1
 
 for voltage, filepath in matched_files:
-  with open(filepath, mode="r", newline="") as infile:
+  with filepath.open(mode="r", newline="") as infile:
     reader = csv.reader(infile)
     header = next(reader, None)
 
@@ -48,9 +51,9 @@ for voltage, filepath in matched_files:
       combined_rows.append(new_row)
       global_capture_num += 1
 
-  print(f"Processed {os.path.basename(filepath)} (Voltage: {voltage} V)")
+  print(f"Processed {Path(filepath).name} (Voltage: {voltage} V)")
 
-with open(OUTPUT_FILE, mode="w", newline="") as outfile:
+with OUTPUT_FILE.open(mode="w", newline="") as outfile:
   writer = csv.writer(outfile)
   writer.writerow(output_header)
   writer.writerows(combined_rows)

@@ -1,16 +1,18 @@
-import os
+from pathlib import Path
 import pandas as pd
 
-OUTPUT_FILE = "./data/processed/complete_data.csv"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+OUTPUT_FILE = PROCESSED_DIR / "complete_data.csv"
 
-VOLT_FILE = "./data/processed/1018_aligned_voltage.csv"
-POS_FILE = "./data/processed/1018_position.csv"
-MAT_FILE = "./data/processed/material.csv"
+VOLT_FILE = PROCESSED_DIR / "1018_aligned_voltage.csv"
+POS_FILE = PROCESSED_DIR / "1018_position.csv"
+MAT_FILE = PROCESSED_DIR / "material.csv"
 
 dfs = []
 
 # 1. Voltage Sweep (1018 material at 0 mm)
-if os.path.exists(VOLT_FILE):
+if VOLT_FILE.exists():
   df_v = pd.read_csv(VOLT_FILE)
   df_v.columns = df_v.columns.str.strip()
   df_v["Material"] = "1018"
@@ -22,7 +24,7 @@ else:
   print(f"Warning: {VOLT_FILE} not found.")
 
 # 2. Position Sweep (1018 material at 28.75 V)
-if os.path.exists(POS_FILE):
+if POS_FILE.exists():
   df_p = pd.read_csv(POS_FILE)
   df_p.columns = df_p.columns.str.strip()
   df_p["Material"] = "1018"
@@ -34,7 +36,7 @@ else:
   print(f"Warning: {POS_FILE} not found.")
 
 # 3. Material Comparison (28.75 V at 0 mm)
-if os.path.exists(MAT_FILE):
+if MAT_FILE.exists():
   df_m = pd.read_csv(MAT_FILE)
   df_m.columns = df_m.columns.str.strip()
   df_m["Material"] = df_m["Material"].astype(str).str.strip()

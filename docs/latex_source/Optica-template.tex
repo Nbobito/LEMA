@@ -1,0 +1,542 @@
+\documentclass{optica-article}
+
+\journal{opticajournal} % for journals or Optica Open
+
+\articletype{Research Article}
+
+\usepackage{lineno}
+\usepackage{svg}
+\usepackage{subcaption}
+% \linenumbers % Turn off line numbering for Optica Open preprint submissions.
+
+\usepackage[table]{xcolor}
+\usepackage{makecell}
+
+\begin{document}
+\title{\large \textit{Letter to Reviewers:}}
+
+
+Based on feedback received, an introduction has been added to this paper to provide an explanation for the process and purpose of this experiment. Additionally, changes were made with the language in certain areas of the paper to help foster a more cohesive document and professional tone. Finally, additional exploration and explanation of our findings and results have been added to provide a better sense of conclusion and understanding of findings. We would like to acknowledge our reviewers and their feedback, and thank them for the recommendations made for this paper.
+
+\vspace{1.5em}
+\hfill
+\begin{minipage}{0.20\textwidth}
+Sincerely,\\[1.0em]
+Nathan Galley, \\
+Kassandra Jensen, \\
+and Merrit Dame
+\end{minipage}
+
+
+
+\pagebreak
+
+\title{Optimization and Parameters of Single-Stage \\ Electromagnetic Acceleration}
+
+
+\author{Nathan Galley,\authormark{1,2,*} Kassandra Jensen,\authormark{3} and Merrit Dame\authormark{3}}
+
+\address{\authormark{1}Department of Mathematics, Utah Valley University, Orem, UT, 84058, USA\\
+\authormark{2}Department of Electrical and Computer Engineering, Utah Valley University, Orem, UT, 84058, USA\\
+\authormark{3}Department of Physics, Utah Valley University, Orem, UT, 84058, USA\\}
+
+\email{\authormark{*}Nathan.Galley@uvu.edu} %% email address is required; see note below about the corresponding author designation
+
+% use {asbstract*} to suppress the copyright line. Copyright information will be added in production
+
+\smallskip
+
+\begin{abstract*} 
+
+In this paper, various parameters of a single-stage mid-voltage linear electromagnetic mass acceleration device (LEMA, colloquially known as a coil gun) were tested to determine its optimal configuration. Tests were conducted through both simulation and physical experimentation, and included different materials and voltage/position sweeps. Tested materials include 1018 low-carbon steel, stainless steel, and laminated steel, while the operating voltage ranged from 19.25V to 29V. Results show that the laminated steel performed best in terms of velocity, whereas the 1018 low-carbon achieved the highest efficiency at 28.75V with positional offset. 
+
+% Why: Our study fills a gap in knowledge for academic-style study in the creation of small-scale/hobbyist style coilgun parameter optimization. John Small-Scale-Coilgun personally reached out to us, based on our impressive and very sexy qualifications, to unearth the knowledge that has evaded our society.
+% Other studies: they usually focus on higher voltages, unachievable with smaller scale projects. They also use computationally demanding simulations, unachievable with smaller scale projects.
+
+\end{abstract*}
+
+% \section{Notes}
+
+% 1.47 ohm coil resistance
+% 40.1 uH coil inductance
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%  body  %%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+
+The optimization of linear electromagnetic mass acceleration (LEMA) has many applications, such as for robotics, manufacturing, collision research and object propulsion. For these applications, optimization of such systems are important.
+
+Much research has been done on the optimization and simulation of high-voltage reluctance- and inductance-based coilguns or LEMAs. For example, in Orbach et al., a reluctance-based two stage 858 V design is used to achieve a speed of over 75 m/s by optimizing initial projectile placement in simulation (via COMSOL multiphysics) \cite{design}. Simulation is also used in He et al., where the system of an induction-based design is modeled as coupled mutual inductances, after which a neural network is trained on simulation results to optimize the configuration \cite{optimization}. With this method, a speed of 50 m/s was achieved on a three-staged design. Some other studies have performed optimization on different coil winding geometries and alternative methods of simulation \cite{higheff} \cite{multicoil}.
+
+While there are many such studies that focus on high-voltage designs, the focus of this study will be on low to mid-range voltage designs, or more specifically, a range of 19.25 V to 29.00 V (corresponding to a capacitor potential energy of 408 mJ to 925 mJ). Instead of finite element methods (FEM), as some of the studies above use, this study will model the LEMA as a system of ordinary differential equations in standard form, which allows for more rapid simulation via Runge-Kutta or other timestep methods. By doing so, many different parameters can be simulated in a sweep to find optimal configurations before assembly. Lastly, the LEMA built in this study is reluctance-based, which effectively means that it operates on the principle of minimization of reluctance, where reluctance is analogous to a magnetic-circuit form of resistance (defined as $\mathcal{R} = \frac{l}{A \mu}$, where $\mu$ is the permeability of the material, and $l$ and $A$ are the length and cross-secional area of the material) \cite{fitzgerald}. As for the parameters being tuned, the tests run in this study will include experimental and simulation comparisons of various voltages, initial placements, and materials. 
+
+Ultimately, the purpose of this experiment is to discover the optimal parameters needed to create efficiency and strong results in an electromagnetic accelerator.
+
+% For centuries, humanity has wondered "how can we optimize the parameters of single stage electromagnetic mass acceleration"? We heard this cry and nobly took it upon ourselves to answer this question. There has definitely been no other research on this topic; please do not look at our references. After years of careful deliberation on how to answer this question experimentally, we determined that it would be best approached by creating a single stage linear electromagnetic mass accelerator and test it with various parameters. It may be a bit presumptuous for me to say, but I think we have solved the world's greatest problem with this paper, and believe it apt to give all three of us 4 trillion dollars, in cash, by the end of next week.
+
+\section{Theoretical Predictions}
+
+\subsection{Energy Considerations}
+% \documentclass[11pt, a4paper]{article}
+
+% % --- UNIVERSAL PREAMBLE BLOCK ---
+% \usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+% \usepackage{fontspec}
+
+% \usepackage[english, bidi=basic, provide=*]{babel}
+% \babelprovide[import, onchar=ids fonts]{english}
+
+% % Set default/Latin font to Sans Serif in the main (rm) slot
+% \babelfont{rm}{Noto Sans}
+
+% % Required for align environment
+% \usepackage{amsmath}
+
+% \begin{document}
+The magnetic force of the solenoid on the projectile takes the form of:
+\begin{equation}
+    F = \frac{d}{dx} \left( \frac{1}{2} I^2 L(x) \right)
+\end{equation}
+
+The force generated by the magnetic field is limited by the change in inductance the projectile causes as it moves through the solenoid. Only a percentage of the total magnetic field generated by the solenoid will actually affect the change in inductance of the system. Even with $R = 0$, there is a limit on the efficiency of a LEMA. With $L_0$ being the inductance of the solenoid without the projectile, and $\Delta L_\text{max}$ being the maximum change of the inductance induced by the projectile, the theoretical maximum kinetic energy of the projectile will be:
+\begin{equation}
+    KE_\text{max} = \left( \frac{1}{2} C V^2 \right) \left( \frac{\Delta L_\text{max}}{L_0 + \Delta L_\text{max}} \right)
+\end{equation}
+
+Our solenoid is made of basic, easily accessible materials like plastic and copper wire, so the efficiency will be nowhere near this maximum. Thus, there are other significant losses of energy.
+
+\subsubsection{Losses due to Friction}
+
+Inevitably, friction will slow down the projectile within the barrel of the solenoid. If $m$ is the mass of the projectile, $g$ is the acceleration due to gravity, and $\mu$ is the coefficient of friction of the projectile with the surface of the LEMA, the force of friction is as follows:
+\begin{equation}
+    F_f = F_n \mu = m g \mu
+\end{equation}
+Because this force is constant, via the work-energy theorem (with $d$ being the length of the solenoid):
+\begin{equation}
+    E_\text{friction} = \int_{0}^{d} m g \mu \, dx = m g \mu d
+\end{equation}
+
+\subsubsection{Losses to Heat within the Circuitry}
+In standard circuitry, the energy lost to heat can be calculated as:
+\begin{equation}
+    E_\text{heat} = \int P \, dt = \int I^2 R \, dt
+\end{equation}
+In a LEMA, there is a pullback effect after the projectile has moved past the center of the solenoid. This effect removes kinetic energy from the projectile and puts it back into the energy of the solenoid. As there is nowhere else for the energy stored in this magnetic field to go, it is eventually lost to heat. The unused magnetic field remains dependent on the current of the circuit, so the same method of calculating heat loss can be used. If we can determine I(t), we can obtain an estimate on the energy lost to heat.
+
+Unfortunately, trying to find an exact value of $I(t)$ analytically is impossible. This is because the relationships between the various parts of the circuit are governed by a system of coupled differential equations, explained in more detail in the next section. For energy considerations, we will only need Kirchoff's voltage law and the capacitor-voltage relationship:
+
+\begin{align}
+    \frac{dI}{dt} &= \frac{1}{L(x)} \left( V_\text{cap} - IR - Iv \frac{dL}{dx} \right) \\
+    \frac{dV_\text{cap}}{dt} &= -\frac{I(t)}{C}
+\end{align}
+
+We can get an estimate of the solutions to this system if we make some assumptions and approximations. We can split the energy lost to heat into two parts:  
+\begin{align}
+    t = 0 \to t_c \\ 
+    t = t_c \to t_f
+\end{align}
+where $t_c$ is the time when the center of mass of the projectile crosses through the center of the solenoid and $t_f$ is the time when the projectile has exited the solenoid.
+
+Splitting the integrals like this allows us to use two different equations for $I(t)$ depending on where the projectile is. We can find these equations by approximating $L(x)$ to $L_\text{avg} = \frac{L_0 + L_\text{max}}{2}$ and $v(t)$ to $v_\text{avg} = \frac{d}{t_f}$. Additionally, we can approximate $\frac{dL}{dx}$ to the constant $k_L = \frac{\Delta L_\text{max}}{l_\text{proj}}$. Now, going to our equation for $\frac{dI}{dt}$, we can rearrange it as such:
+\begin{equation}
+    \frac{dI}{dt} = \frac{1}{L_\text{avg}} \left( V_\text{cap} - I \left( R + v_\text{avg} k_L \right) \right).
+\end{equation}
+Notice that $R + v_\text{avg} k_L$ can now be approximated as $R_\text{eff,1}$ for the purposes of determining $I(t)$. Once the projectile passes through the center of the solenoid, the inductance term of the effective resistance changes sign, causing $R_\text{eff,2} = R - v_\text{avg} k_L$. Rearranging once again and differentiating with respect to time, we can create a linear homogeneous differential equation:
+\begin{equation}
+    L_\text{avg} \frac{d^2I}{dt^2} + R_\text{eff} \frac{dI}{dt} + \frac{I}{C} = 0
+\end{equation}
+We can now solve this equation for $I(t)$.
+
+\subsubsection{Finding $I_1(t)$ and $I_2(t)$}
+Solving the differential equation above results in an equation for current that follows the standard structure for RLC circuits. If $\alpha_1 = \frac{R_\text{eff,1}}{2 L_\text{avg}}$ and $\omega = \sqrt{\frac{1}{L_\text{avg} C} - \alpha_1^2}$, then:
+\begin{equation}
+    I_1(t) = \frac{V_0}{\omega L_\text{avg}} e^{-\alpha_1 t} \sin(\omega t).
+\end{equation}
+
+Our circuit is designed so that once the current reaches a low enough value, the capacitor will stop discharging into the inductor. Because of this, we can optimistically assume that the capacitor will be discharged enough to where this circuit switch occurs roughly around $t = t_c$. With this, we can model $I_2(t)$ as simply decaying rather than oscillating. If $\alpha_2$ = $\frac{R_\text{eff,2}}{2 L_\text{avg}}$ and $I_c = I_1(t_c)$, we can express the current as such:
+\begin{equation}
+    I_2(t) = I_c e^{-2\alpha_2 t}.
+\end{equation}
+Note that this is only the case for $t_c \le t \le t_f$.
+
+With both $I_1(t)$ and $I_2(t)$, we can now calculate the energy loss due to heat using an integral of power over time:
+\begin{equation}
+    E_h = \int_{0}^{t_c} \left( I_1(t) \right)^2 R \, dt + \int_{t_c}^{t_f} \left( I_2(t) \right)^2 R \, dt.
+\end{equation}
+
+\subsubsection{Total Energy Loss}
+Now that we have approximate values for energy lost to friction and energy lost to heat through the circuit, we can express total energy loss as:
+\begin{equation}
+    E_\text{lost} = E_\text{heat} + E_\text{friction} = PE_\text{cap} - KE_\text{proj}
+\end{equation}
+
+
+
+\subsection{Modeling and Simulation}
+
+The cause of motion induced by the LEMA can be understood by the induction gradient of the solenoid with respect to the projectile. That is, one can consider the inductance of the solenoid as a function of position, which will be assumed to take the form of a Gaussian:
+\begin{equation}
+    L(x) = L_{\min} + (L_{\max} - L_{\min}) e^{-\frac{1}{2}c x^2}
+    \label{eq:profile}
+\end{equation}
+where $x$ is the position of the projectile's center relative to the center of the solenoid, $L_{\min}$ is the inductance of the solenoid under air-core conditions, and $L_{\max}$ is the inductance of the solenoid when the projectile is fully centered with the solenoid. It is important to note that this is only an approximation, as saturation effects may flatten this profile. For ferromagnetic materials, one knows that $L_{\max} > L_{\min}$ (which is why "max" and "min" are used here), as the relative permeability of such materials satisfies $\mu_r > 1$, and thus insertion of the projectile increases inductance. This change in inductance causes a change of potential energy.
+
+Considering the potential of the magnetic field created by the inductor:
+\begin{equation}
+    U_{\text{sol}}(x, t) = \frac{1}{2} L(x) I(t)^2
+    \label{eq:potential}
+\end{equation}
+One can obtain the force of the projectile on the solenoid, and by equal and opposite force obtain the force of the solenoid on the projectile:
+\begin{equation}
+    F_{\text{proj}} = -F_{\text{sol}} = \frac{\partial U_{\text{sol}}}{\partial x} = \frac{1}{2} \frac{dL}{dx} I(t)^2
+    \label{eq:f_proj}
+\end{equation}
+
+For the simplicity of this model, the only resistive force on the projectile that will be considered is kinetic friction, and so:
+\begin{equation}
+    F_{\text{net}} = m a = \sum F_i = F_{\text{proj}} + F_k = \frac{1}{2} \frac{dL}{dx} I(t)^2 - \operatorname{sign}(v) m g \mu_k
+    \label{eq:net_force}
+\end{equation}
+where $\operatorname{sign}(v)$ is the sign (direction) of the velocity of the projectile.
+
+When modeling the RLC circuit behavior, one has to take into account the fact that $L(x)$ evolves over time as the projectile passes through it. Thus, standard formulas (namely $\varepsilon = L \frac{dI}{dt}$) for voltage drop across an inductor won't work as they are not built on this assumption. This can be resolved by deriving them with this assumption taken into account. Using the definition of inductance:
+\begin{equation}
+    L(x) = \frac{\Phi_B}{I(t)} \implies \Phi_B = L(x) I(t)
+    \label{eq:inductance}
+\end{equation}
+
+Then by Faraday's law, the voltage drop (which will be marked as positive, for reasons shown in the next paragraph):
+\begin{equation}
+    V_L = \frac{d\Phi_B}{dt} = \frac{dL}{dt} I(t) + L(x) \frac{dI}{dt} = \frac{dL}{dx} \frac{dx}{dt} I(t) + L(x) \frac{dI}{dt}
+    \label{eq:inductor_drop}
+\end{equation}
+
+For this model, this paper will use a simplified version of the real circuit design. This simplified version is shown in Figure~\ref{fig:simplified_design}, which will be analyzed in this section assuming passive sign convention (that is, voltage drops in the direction of current are marked positive). Note the lack of a flyback diode (which is used in the real design) in the simplified circuit.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{assets/modeling/image-70.png}
+    \caption{Simplified circuit used for the theoretical model. Note the position charge is referenced (as shown by the $Q$ net label).}
+    \label{fig:simplified_design}
+\end{figure}
+
+From Kirchhoff's voltage law, one can write:
+\begin{gather}
+    -\frac{Q(t)}{C} + I(t) R_{\text{tot}} + V_L + V_F = 0 \\
+    \implies -\frac{Q(t)}{C} + I(t) R_{\text{tot}} + \frac{dL}{dx} \frac{dx}{dt} I(t) + L(x) \frac{dI}{dt} + V_F = 0
+    \label{eq:KVL}
+\end{gather}
+where $V_F$ is the forward voltage drop across the triggering electronics (which are silicon controlled rectifiers, or SCRs for this paper). $V_F$ will be taken to be $0.6\text{ V}$. Rewriting Equation~\ref{eq:net_force} and Equation~\ref{eq:KVL} with:
+\begin{equation}
+    \frac{dx}{dt} = v, \quad -\frac{dQ}{dt} = I
+    \label{eq:conventions}
+\end{equation}
+one can write the full model in standard form with a little algebra:
+\begin{equation}
+    \begin{cases}
+        \frac{dv}{dt} = \frac{1}{m} \left( \frac{1}{2} \frac{dL}{dx} I(t)^2 - \operatorname{sign}(v) m g \mu_k \right) \\
+        \frac{dI}{dt} = \frac{1}{L(x)} \left( \frac{Q}{C} - I(t) R_{\text{tot}} - \frac{dL}{dx} v I(t) - V_F \right) \\
+        \frac{dx}{dt} = v \\
+        \frac{dQ}{dt} = -I
+    \end{cases}
+    \label{eq:model}
+\end{equation}
+
+To actually simulate this system, some initial values must be specified. The projectile starts at some starting position $x_0$ at rest, and the capacitor is charged to some initial voltage, $V_0$. As all current is initially blocked, there is no initial current. These conditions can then be written as:
+\begin{equation}
+    x(0) = x_0, \quad v(0) = 0, \quad Q(0) = C V_0, \quad I(0) = 0
+    \label{eq:conditions}
+\end{equation}
+
+The system given in Equation~\ref{eq:model} together with the conditions of Equation~\ref{eq:conditions} can then be used to predict the output of the system, which will be computed via the \texttt{solve\_ivp()} method of the SciPy library.
+
+\section{Methods}
+
+\subsection{Construction}
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{drawin.png}
+        \caption{Technical drawing and dimensions.}
+        \label{fig:lema_drawing}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{canvas.png}
+        \caption{3D render of the barrel.}
+        \label{fig:lema_render}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{projectile.jpg}
+        \caption{Fabricated barrel and projectile.}
+        \label{fig:lema_projectile}
+    \end{subfigure}
+    \caption{LEMA barrel design overview, showing (a) engineering drawings with dimensions, (b) CAD render, and (c) physical hardware alongside a projectile.}
+    \label{fig:lema_overview}
+\end{figure}
+
+To create our electromagnetic projectile accelerator, we initially used a one inch PVC pipe to hold our copper wire coil which gave slight results, but was not able to effectively launch a projectile aside from small movements. To improve our project, we designed and printed a 3D model to help optimize our results and data collection. The new model was designed to be significantly smaller than the PVC pipe with a diameter of only 6 millimeters, it also contains barriers to hold one or two copper wire coils in place while smoothly launching a projectile through a 10 cm barrel. The end of the barrel contains two small window openings to allow photogate sensors to measure the velocity of the moving projectile. 
+
+We created several 3D prints of the model, printed in various orientations, and found that printing horizontally rather than vertically left the model stronger and smoother on the inside of the barrel. This model proved to be very effective for our research. 
+
+However, 3D printing does not come without certain setbacks. 3D printed models are not always exactly accurate to measurement, which could lead to data inaccuracies with the distance between photogate sensors. The model also has significant friction in the barrel area, which will undoubtedly slow the projectile’s velocity compared to a frictionless barrel, additionally leading to a potential for error in our data and conclusions.
+
+
+\subsection{Capacitor Discharge}
+
+The capacitor discharge circuit is shown in Figure \ref{fig:discharge_asm} and Figure \ref{fig:discharge_schematic}, and consists of the following components:
+
+\begin{itemize}
+    \item \textbf{Capacitor ($2200\,\mu\mathrm{F}$):} We wanted a capacitor with high capacitance so we could have a higher energy stored within it while keeping the voltage relatively low. Having a lot of energy stored in the capacitor allows the surge of current to be stronger and shorter, avoiding pullback effects from the inductor.
+    \item \textbf{Inductor ($0.47\,\mathrm{mH}$, air core):} We wanted to maximize the inductance of the solenoid while not making it so high such that the pullback effect neutralized any gain in kinetic energy from the higher inductance. Since the solenoid was wrapped by hand, we also wanted to be able to create it within a reasonable timeframe. The inductance could likely be higher, especially if the speed of the discharge of the capacitor was shorter.
+    \item \textbf{SCR Switch:} We needed a microcontroller to switch the circuit from charging the capacitor with the power supply to discharging the capacitor as fast as possible into the inductor. The SCR was the best option available that would be reliable enough while also handling the current and voltage we were sending through it.
+    \item \textbf{Flyback Diode and Resistor:} After the capacitor discharges, this branch of the circuit allows any excess energy in the capacitor to flow through the diode and not the rest of the circuit. We wanted to avoid overloading the SCR or the LEMA, and this was an effective way to achieve that.
+\end{itemize}
+
+\subsection{Dual Photo gate Design and Signal Conditioning}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.50\linewidth]{assets/pictures/discharge_circuit.png}
+    \caption{Assembled capacitor discharge circuit}
+    \label{fig:discharge_asm}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includesvg[width=0.78\linewidth]{assets/schematics/g933}
+    \caption{Schematic of the capacitor discharge circuit shown in Figure \ref{fig:discharge_asm}.}
+    \label{fig:discharge_schematic}
+\end{figure}
+
+To repeatedly measure the exit velocity for large quantities of launches, a dual photo gate setup was used to capture the transit time of the projectile over a measured distance. Initial designs of this setup consisted of a pair of IR LEDs pointed at corresponding phototransistors under load, from which the signal was measured from the collector end of the phototransistors via an Arduino Uno. The signal in this setup, however, was extremely noisy, both under ambient light conditions and shielded conditions, and the Arduino frequently failed at correctly triggering when the beams were crossed. To mitigate these issues, the sensors were redesigned (as shown in Figure ~\ref{fig:photogate_schematics}) to improve the signal quality before reaching measurement stages.
+
+The signal from the collectors of the phototransistors first gets sent through an RC high-pass filter. This effectively removes the effects of low-frequency ambient noise by not allowing it through the filter. The filter has a capacitance of $C_{\text{fil}} = 1\,\mu\text{F} \pm 1\%$ and an equivalent resistance of $R_{\text{fil}} = 50\,\text{k}\Omega \pm 1\%$, and so its $-3\,\text{dB}$ cutoff frequency is at \cite[p.~49]{aoe_highpass}:
+
+\begin{figure}
+    \centering
+    \includesvg[width=1\linewidth]{assets/schematics/render}
+    \caption{Full schematic of photo gate sensors along with the analog signal circuitry.}
+    \label{fig:photogate_schematics}
+\end{figure}
+
+\begin{equation}
+f_{3\text{dB}} = \frac{1}{2\pi R_{\text{fil}} C_{\text{fil}}} \approx 3.18 \pm 0.05\,\text{Hz}, \quad \frac{\Delta f_{3\text{dB}}}{f_{3\text{dB}}} = \sqrt{\left(\frac{\Delta R_{\text{fil}}}{R_{\text{fil}}}\right)^2 + \left(\frac{\Delta C_{\text{fil}}}{C_{\text{fil}}}\right)^2} \approx 1.41\%
+\end{equation}
+
+To see that this is in a reasonable operating range, consider an estimate of the velocity of an $\ell = 28\,\text{mm}$ projectile if it triggered the photo gates at this frequency:
+
+\begin{equation}
+v_{\text{est}} = \frac{\ell}{\Delta t} = \ell f_{3\text{dB}} \approx 0.09\,\text{m}\,\text{s}^{-1}
+\end{equation}
+
+Thus, the signal triggered by a projectile traveling more than this (very slow) speed will pass through the filter well with little attenuation. Additionally, note that resistors $R_8$ and $R_9$ (as well as $R_{10}$ and $R_{11}$ for channel two) in the RC high-pass filter in Figure~\ref{fig:photogate_schematics} are arranged between both $5\,\text{V}$ and ground. This is to bias the signal midway between the two, which, from Ohm's law, lands at a voltage of 
+
+\begin{align}
+I_{\text{fil}} &= \frac{5\,\text{V}}{R_8 + R_9} \implies V_{\text{bias}} = 5\,\text{V} - I_{\text{fil}} R_8 = 5\,\text{V} \left( 1 - \frac{R_8}{R_8 + R_9}\right) \\
+&= 5\,\text{V} \left(1- \frac{100\,\text{k}\Omega}{100\,\text{k}\Omega + 100\,\text{k}\Omega}\right) = 2.50 \pm 0.04\,\text{V}, \quad \frac{\Delta V_{\text{bias}}}{V_{\text{bias}}} = \sqrt{\left(\frac{\Delta R_8}{R_8}\right)^2 + \left(\frac{\Delta R_9}{R_9}\right)^2} \approx 1.41\%
+\end{align}
+
+The biased signal then goes into an LM324N operational amplifier. The amplifier is configured to act as a comparator with some threshold voltage $V_{\text{thr}}$, determined by a voltage divider formed by $R_1$, $R_2$, and $R_3$ as shown in Figure~\ref{fig:photogate_schematics}:
+
+\begin{align}
+I_{\text{div}} &= \frac{5\,\text{V}}{R_1 + R_2 + R_3} \implies V_{\text{thr}} = 5\,\text{V} - I_{\text{div}} R_1 = 5\,\text{V} \left(1 - \frac{R_1}{R_1 + R_2 + R_3}\right) \\
+&= 5\,\text{V} \left( 1 - \frac{100\,\text{k}\Omega}{100\,\text{k}\Omega + 1\,\text{k}\Omega + 100\,\text{k}\Omega}\right) \approx 2.51 \pm 0.04\,\text{V} \\
+\frac{\Delta V_{\text{thr}}}{V_{\text{thr}}} &= \sqrt{\left(\frac{\Delta R_1}{R_1}\right)^2 + \left(\frac{\Delta R_2}{R_2}\right)^2 + \left(\frac{\Delta R_3}{R_3}\right)^2} \approx 1.73\%
+\end{align}
+
+As one can see, this threshold is sufficiently low, that only about a hundredth of a volt rise is required to trigger it, yet the threshold is well above the bias of the signal including tolerance (causing the comparator to default to ``off''). Lastly, any unused amplifiers on the LM324N were tied from output to inverting input, with the non-inverting input tied to $V_{\text{thr}}$, and the $5\,\text{V}$ power rail is connected to ground with a $0.1\,\mu\text{F}$ decoupling capacitor to stabilize the power input. All of these measures were taken to ensure maximum accuracy and signal quality from the sensors.
+
+\subsection{Acquisition}
+
+\subsubsection{Dual Photo Gate Exit Velocity Measurements}
+
+For the trials utilizing the dual photo gate setup, an automated test setup was used, which worked by controlling a Siglent SDS804X HD oscilliscope over a LAN ethernet connection. SCPI commands were sent to the scope via the PyVISA python library, which allowed for the automatic formatting of collected data to a CSV file. 
+
+During these measurements, the voltage was set with a Tektronix PS2520G DC power supply, and the capacitor charge was verified to be within $1\%$ of the recorded measurement by the oscilloscope. The position of the projectile was aligned using calipers set to a distance measured from the edge of the loading area (for positive distance offsets). For negative distances, the alignment was similarly set with the calipers from the front.
+
+The rise time of each channel, along with the skew time between the two channels was logged, as well as the charge voltage, position, and material of each trial. A summary of the data gathered with this setup can be found in Table \ref{tab:experiment_summary}.
+
+\begin{table}[htbp]
+\caption{Summary of experimental parameters, conditions, and trial counts.}
+\label{tab:experiment_summary}
+\centering
+\small 
+\begin{tabular}{l p{3.1cm} p{2.4cm} c c}
+\hline
+\rowcolor{gray!25} 
+\textbf{Experiment} & \textbf{Variable Parameter} & \textbf{Fixed Conditions} & \textbf{Trials / Test} & \textbf{Total Trials} \\ 
+\hline
+Voltage Sweep & 
+19.25\,V, 20\,V, 21\,V, 22\,V, \newline and 23.00--29.00\,V \newline (0.25\,V increments) & 
+Material: 1018 Steel \newline Position: 0\,mm & 
+\makecell{20 ($V \ge 24$\,V) \\ 5 ($V < 24$\,V)} & 
+460 \\
+\hline
+Position Sweep & 
+-3\,mm to 13\,mm \newline (1\,mm increments) & 
+Material: 1018 Steel \newline Voltage: 28.75\,V & 
+5 & 
+85 \\
+\hline
+Material Sweep & 
+1018 Steel, Laminate, \newline Stainless Steel & 
+Voltage: 28.75\,V \newline Position: 0\,mm & 
+20 & 
+60 \\
+\hline
+\textbf{Total} & & & & \textbf{605} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Average Velocity and Single Photogates}
+For trials employing single photogates and a slow-motion camera, we used a Keysight B36313A power supply to charge the capacitor. We attached an Keysight HD304MSO Oscillo to the photogate circuit, which recorded the voltage over time of the photogates. We then launched the projectile and marked down the length of time that the photogate voltage was changed due to the presence of the projectile. Additionally, we filmed the launches with a slow-motion camera (camera model) and a ruler in frame. We then noted the displacement of the projectile over an interval of frames in the video. This allowed us to have two methods to calculate the average velocity of the projectile while in the barrel of the LEMA.
+
+\subsubsection{Inductance Profile}
+We used an LCR meter to measure the inductance of the solenoid-projectile system as a function of position. We put the projectile in the LEMA, then measured its position using calipers. The calipers were threaded through the barrel of the LEMA and slowly pulled out in increments of $5\,\mathrm{mm}$.
+
+
+\section{Results and Discussion}
+
+\subsection{Comparison of Results and Predictions}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{assets/results/profile.png}
+    \caption{Measured vs. theoretical inductance profile $L(x)$ for the 1018 steel }
+    \label{fig:profile_sweep}
+\end{figure}
+
+There is a significant data trend with the type of projectile used inside of the electromagnetic accelerator, ultimately, we found that projectiles with more consistent and bigger mass will be more effective. The best projectile we used was a small rod made of 1018 low carbon steel with a diameter of 4mm and length of 28mm. We also attempted to use bundled pieces of paperclips (the laminated steel, about 30mm long), and three different types of metallic spheres each with a diameter of 4mm. These spheres were made of stainless steel, nickel, and tungsten carbide (6\% cobalt). 
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{assets/results/simulation_position.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{assets/results/position_sweep_readable.png}
+    \end{minipage}
+    \caption{Comparison of simulation results (left) and 1018 steel position sweep experiment results (right). Note that positions have been offset to measure the displacement from the center of the solenoid.}
+    \label{fig:position_comparison}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{assets/results/voltage_simulation.png}
+    \caption{Simulated voltage sweep using the measured inductance profile of the 1018 steel, aligned}
+    \label{fig:volt_sim}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{assets/results/voltage_sweep.png}
+    \caption{Measured voltage sweep with aligned 1018 steel projectile}
+    \label{fig:volt_measure}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{assets/results/materials.png}
+    \caption{Comparison of materials final velocities and kinetic energies}
+    \label{fig:materials}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{assets/results/suckback.png}
+    \caption{Here, the simulation clearly shows the suck-back between times $t_0$ and $t_1$, resulting in significant energy loss.}
+    \label{fig:suckback}
+\end{figure}
+
+\subsection{Analysis of Experimental Error}
+
+To justify the accuracy of the measurements collected, sensor rise times were measured, along with the rest of the data, as mentioned in the previous section. In this analysis, the photogates on Channel 1 and Channel 2 (C1 and C2) will be considered to have an effective beam width, $\Delta x_1$ and $\Delta x_2$, that must be obstructed before the sensor fully triggers. Furthermore, if there is some base delay $\tau_1$ and $\tau_2$ in the rise times of each of the sensors, we can predict that the total rise time of the sensors will be 
+
+\begin{equation}
+  t_{\text{C1-rise}} = \frac{\Delta x_1}{v} + \tau_1 \quad \text{and} \quad t_{\text{C2-rise}} = \frac{\Delta x_2}{v} + \tau_2
+\end{equation}
+
+where $v$ is the velocity of the projectile. Although both sensors may experience some delay, as long as they experience a similar amount of delay, the accuracy is not greatly affected, as we only care about the skew time between the two channels, rather than the absolute timing. Similarly, it is expected that the sensor behavior will vary slightly with velocity due to the effective beam width being non-zero, although as long as that behavior scales similarly between each sensor, the accuracy will not be heavily impacted. Thus, the values important for this discussion are
+
+\begin{equation}
+  \Delta \tau = |\tau_1 - \tau_2| \quad \text{and} \quad r_{\text{beam}} = \frac{\Delta x_1}{\Delta x_2}
+\end{equation}
+
+and the total uncertainty in skew times becomes 
+
+\begin{equation}
+  \Delta t_{\text{skew}} = |t_{\text{C1-rise}} - t_{\text{C2-rise}}| = \left| \frac{\Delta x_2 (r_{\text{beam}} - 1)}{v} - \Delta \tau \right|
+\end{equation}
+
+From Figure~\ref{fig:rise_times}, we can determine $\Delta x_1$ and $\Delta x_2$ from the slope of the graph, and $\tau_1$ and $\tau_2$ from their intercepts. From the measured data, we can calculate that 
+
+\begin{equation}
+  \Delta \tau = |15.56\ \mu\text{s} - 11.30\ \mu\text{s}| = 4.26\ \mu\text{s}, \quad r_{\text{beam}} = \frac{33.95\ \mu\text{m}}{29.47\ \mu\text{m}} = 1.15
+\end{equation}
+
+With such a small time difference, and with $r_{\text{beam}}$ being near $1$, any errors present from the electrical configuration of the photo gates are negligible, as measured skew times were on the order of milliseconds.
+
+The above discussion clears up any timing discrepancies via the measurements of the photo gates; as for space discrepancies, the main cause of error can be summarized in terms of the uncertainty in the length measurement between the photo gates, $\Delta d$. As the apertures were printed horizontally on a BambuLab X1C printer, with caliper measurements confirming the separation up to $1\text{ mm}$ resolution, a value of $\Delta d \approx 0.3\text{ mm}$ will be assumed as a reasonable uncertainty in photo gate placement. With this estimate, one can obtain the following uncertainties for the measured velocity and kinetic energy of the projectile:
+
+\begin{equation}
+\begin{aligned}
+\frac{\Delta v}{v} &= \sqrt{\left(\frac{\Delta d}{d}\right)^2 + \left(\frac{\Delta t}{t}\right)^2} \approx \frac{\Delta d}{d} = 3\% \\
+\frac{\Delta K}{K} &= \sqrt{\left(2\frac{\Delta v}{v}\right)^2 + \left(\frac{\Delta m}{m}\right)^2} = 
+\begin{cases} 
+6.4\% & \text{for 1018 steel projectile} \\ 
+20.9\% & \text{for laminate projectile} \\ 
+24.0\% & \text{for stainless steel projectile} 
+\end{cases}
+\end{aligned}
+\end{equation}
+
+These values for $\frac{\Delta m}{m}$ were determined by letting $\Delta m = 0.1\text{ g}$, as the scale used to measure the projectile had one decimal place of precision. For errors in recorded values of experimental setup, as mentioned in the previous section, capacitor charge was verified to be within $1\%$ of the desired voltage (via the oscilloscope, and additionally from readouts on the DC bench supply), and so $\frac{\Delta V}{V} = 1\%$. Lastly, any errors in the recorded initial position of the projectile are the same as the distance between the photo gates (as the same calipers / print were used), and so the error in recorded position is also $\Delta x_0 = \Delta d = 0.3\text{ mm}$. 
+
+From this analysis, it is clear that the leading causes of error are length and mass measurement, and thus greater accuracy could be achieved by simply measuring these values with higher resolution instruments. However, despite the uncertainties in this study, as sufficiently many trials were conducted per experiment, the correlations in the recorded data remain strongly justified.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{assets/results/risetime.png}
+    \caption{Rise times of each photo gate sensor correspond to an an negligible uncertainty in measured skew time}
+    \label{fig:rise_times}
+\end{figure}
+
+
+
+\section{Conclusion}
+
+\subsection{Limitations and Future Experiments}
+
+For this experiment, we were limited by several factors including time constraints and limited access to resources. Ultimately we were only able to have effective results when charging up to 29 V, anything above that charge would lose kinetic energy. If we had access to a larger capacitor for our project, we likely could have seen a larger kinetic energy and faster velocity of the projectile.
+
+If we were to retry this project given the data that has been collected, we would redesign the circuit to be able to effectively launch with a higher voltage than 29 V. Additionally, we would spend more time on adjusting the inductance by increasing the amount of coil wrappings with multiple tests to find the optimal number of wraps for the circuit design. It would also most likely improve the kinetic energy if we were able to add an additional copper wire coil to the launcher like we had initially planned.
+
+We found that there was too much variance in the types of projectiles we used in the launcher. The data show that the 1080 low carbon steel rod was the most effective projectile, most likely because of its larger mass combined with the low carbon element providing more efficiency with magnetism. The smaller balls were nearly ineffective compared to the rod. The paperclip we tested worked better than the metal balls due to being longer and generally having more mass, but was still not as effective as the metal rod. If we were to repeat the project we would want to test varying materials all with the same geometry, ideally closer to the mass of the metal rod we used in this experiment.
+
+\section*{Data and Code Availability}
+The Python code, acquisition scripts, raw datasets, processed datasets, schematics, 3D models, and design iterations used in this study are openly available in the GitHub repository at \url{https://github.com/Nbobito/LEMA}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.35\linewidth]{assets/pictures/dual_photogate_setup.jpg}
+    \caption{Photo of experimental setup while conducting dual photo gate trials}
+    \label{fig:placeholder}
+\end{figure}
+
+\bibliography{refs}
+
+% \noindent See Table \ref{tab:example2} for examples of how to format different types of table cells.
+
+\clearpage
+
+\end{document}

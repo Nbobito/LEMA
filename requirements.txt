@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+matplotlib
+# Live oscilloscope acquisition also needs:
+# pyvisa
+# pyvisa-py

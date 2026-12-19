@@ -1,6 +1,9 @@
-import os
+from pathlib import Path
 import numpy as np
 import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
 SENSOR_SPACING_M = 0.0100  # 1.00 cm
 CAPACITANCE_F = 2200e-6  # 2200 uF
@@ -9,16 +12,12 @@ VOLTAGE_FIXED_V = 28.75
 MASSES_G = {
     "1018": 4.31,
     "laminate": 0.50,
-    "stainless": 4.31,  # Update if stainless mass differs
+    "stainless": 0.43,
 }
 
-VOLT_FILE = "1018_aligned_voltage.csv"
-POS_FILE = (
-    "1018_position.csv"
-    if os.path.exists("1018_position.csv")
-    else "1018_posisition.csv"
-)
-MAT_FILE = "material.csv"
+VOLT_FILE = PROCESSED_DIR / "1018_aligned_voltage.csv"
+POS_FILE = PROCESSED_DIR / "1018_position.csv"
+MAT_FILE = PROCESSED_DIR / "material.csv"
 
 
 def filter_outliers(df, group_col, val_col, iqr_mult=3.0):

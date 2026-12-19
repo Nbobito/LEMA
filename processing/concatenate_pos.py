@@ -1,10 +1,13 @@
 import csv
 import glob
-import os
+from pathlib import Path
 import re
 
-OUTPUT_FILE = "./data/processed/1018_position.csv"
-FILE_PATTERN = "./data/raw/1018_*mm_28.75V.csv"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+OUTPUT_FILE = PROCESSED_DIR / "1018_position.csv"
+FILE_PATTERN = str(RAW_DIR / "1018_*mm_28.75V.csv")
 
 # Regex to capture optional 'n' (for negative) and the numeric mm value (supports ints or decimals)
 pos_regex = re.compile(
@@ -13,7 +16,7 @@ pos_regex = re.compile(
 
 matched_files = []
 for filepath in glob.glob(FILE_PATTERN):
-  filename = os.path.basename(filepath)
+  filename = Path(filepath).name
   match = pos_regex.match(filename)
   if match:
     is_neg = match.group(1) is not None
@@ -22,7 +25,7 @@ for filepath in glob.glob(FILE_PATTERN):
     # Format as int if it's a whole number (e.g., -5 instead of -5.0), otherwise keep float
     if signed_mm.is_integer():
       signed_mm = int(signed_mm)
-    matched_files.append((signed_mm, filepath))
+    matched_files.append((signed_mm, Path(filepath)))
 
 if not matched_files:
   print(f"No files matching '{FILE_PATTERN}' found in the current directory.")
@@ -36,7 +39,7 @@ output_header = None
 global_capture_num = 1
 
 for signed_mm, filepath in matched_files:
-  with open(filepath, mode="r", newline="") as infile:
+  with filepath.open(mode="r", newline="") as infile:
     reader = csv.reader(infile)
     header = next(reader, None)
 
@@ -54,9 +57,9 @@ for signed_mm, filepath in matched_files:
       combined_rows.append(new_row)
       global_capture_num += 1
 
-  print(f"Processed {os.path.basename(filepath)} (Position: {signed_mm} mm)")
+  print(f"Processed {Path(filepath).name} (Position: {signed_mm} mm)")
 
-with open(OUTPUT_FILE, mode="w", newline="") as outfile:
+with OUTPUT_FILE.open(mode="w", newline="") as outfile:
   writer = csv.writer(outfile)
   writer.writerow(output_header)
   writer.writerows(combined_rows)

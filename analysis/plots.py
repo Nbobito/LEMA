@@ -1,7 +1,12 @@
-import os
+from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+FIGURE_DIR = Path(__file__).resolve().parent / "figures"
+FIGURE_DIR.mkdir(parents=True, exist_ok=True)
 
 # Global Constants
 SENSOR_SPACING_M = 0.0100  # 1.00 cm (10.0 mm) photogate spacing
@@ -46,7 +51,7 @@ def filter_outliers(df, group_col, val_col, iqr_mult=3.0):
 
 
 # Load Voltage Sweep Data
-df_v = pd.read_csv("./data/processed/1018_aligned_voltage.csv")
+df_v = pd.read_csv(PROCESSED_DIR / "1018_aligned_voltage.csv")
 df_v.columns = df_v.columns.str.strip()
 for c in ["Voltage_V", "Skew_ms", "C1_Rise_ms", "C2_Rise_ms"]:
   df_v[c] = pd.to_numeric(df_v[c], errors="coerce")
@@ -87,8 +92,7 @@ ax.set_xlabel("Inverse Projectile Velocity, 1/v (s/m)")
 ax.set_ylabel("Optical Rise Time, t_rise (us)")
 ax.spines["left"].set_position(("outward", 6))
 ax.spines["bottom"].set_position(("outward", 6))
-plt.savefig("fig1_sensor_calibration.png")
-plt.show()
+plt.savefig(FIGURE_DIR / "fig1_sensor_calibration.png")
 
 mass_1018_kg = MASS_1018_G * 1e-3
 clean_v["PE_mJ"] = 0.5 * CAPACITANCE_F * (clean_v["Voltage_V"] ** 2) * 1e3
@@ -165,14 +169,9 @@ ax2.spines["bottom"].set_position(("outward", 6))
 ax2.text(0.02, 0.96, "(b)", transform=ax2.transAxes, fontweight="bold", va="top")
 
 plt.tight_layout(w_pad=2.5)
-plt.savefig("fig2_energy_scaling.png")
-plt.show()
+plt.savefig(FIGURE_DIR / "fig2_energy_scaling.png")
 
-pos_file = (
-    "1018_position.csv"
-    if os.path.exists("1018_position.csv")
-    else "1018_posisition.csv"
-)
+pos_file = PROCESSED_DIR / "1018_position.csv"
 df_p = pd.read_csv(pos_file)
 df_p.columns = df_p.columns.str.strip()
 df_p["Position_mm"] = pd.to_numeric(df_p["Position_mm"], errors="coerce")
@@ -249,11 +248,10 @@ ax.set_ylabel("Total Energy Efficiency, KE/PE (%)")
 ax.spines["left"].set_position(("outward", 6))
 ax.spines["bottom"].set_position(("outward", 6))
 ax.legend(loc="lower left")
-plt.savefig("fig3_position_optimization.png")
-plt.show()
+plt.savefig(FIGURE_DIR / "fig3_position_optimization.png")
 
 
-df_m = pd.read_csv("material.csv")
+df_m = pd.read_csv(PROCESSED_DIR / "material.csv")
 df_m.columns = df_m.columns.str.strip()
 df_m["Material"] = df_m["Material"].astype(str).str.strip()
 df_m["Skew_ms"] = pd.to_numeric(df_m["Skew_ms"], errors="coerce")
@@ -319,5 +317,4 @@ ax1.text(0.02, 0.96, "(a)", transform=ax1.transAxes, fontweight="bold", va="top"
 ax2.text(0.02, 0.96, "(b)", transform=ax2.transAxes, fontweight="bold", va="top")
 
 plt.tight_layout(w_pad=2.5)
-plt.savefig("fig4_material_comparison.png")
-plt.show()
+plt.savefig(FIGURE_DIR / "fig4_material_comparison.png")
